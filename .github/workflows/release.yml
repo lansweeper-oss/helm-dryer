@@ -44,7 +44,7 @@ jobs:
         run: echo "version=$(grep '^go ' go.mod | awk '{print $2}')" | tee -a $GITHUB_OUTPUT
 
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: ${{ steps.go-version.outputs.version }}
 
@@ -110,7 +110,7 @@ jobs:
 
       - name: Create a GitHub release
         if: ${{ steps.tag.outputs.tag != '' }}
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
           name: ${{ steps.tag.outputs.tag }}
